@@ -6619,3 +6619,40 @@ body.dark-mode .nav-pumpkin__svg {
 .pv2-fall-pumpkin .nav-pumpkin__svg {
   width: 150px;
 }
+
+/* ============================================================
+   Gift card button, first item in the top nav (left of Fall).
+   Links out to the Square eGift card page. Each page's nav links to
+   the shop's Square gift card order page.
+   ============================================================ */
+.nav-giftcard { display: flex; align-items: center; }
+
+.nav-link .nav-giftcard__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  line-height: 1;
+  /* Hind sits high in its line box, so the top pad is larger to centre the text optically */
+  padding: 9px 16px 5px;
+  margin-right: 24px;
+  border-radius: 999px;
+  /* Same gradient and glow as the Book Now buttons (.hv2-btn) */
+  background: linear-gradient(135deg, #69B5AD 0%, #7DBCFF 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(105,181,173,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.nav-link .nav-giftcard__link:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(105,181,173,0.45); }
+.nav-link .nav-giftcard__link:focus-visible { outline: 2px solid #69B5AD; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-link .nav-giftcard__link, .nav-link .nav-giftcard__link:hover { transition: none; transform: none; }
+}
+/* With the gift card button in the nav, the row gets tight on tablets and the
+   pumpkin SVG was shrinking to 0px. Never let either badge shrink. */
+.nav-giftcard, .nav-pumpkin, .nav-pumpkin__link, .nav-pumpkin__svg { flex-shrink: 0; }

@@ -2616,4 +2616,12 @@
     font-size: 1.4rem;
   }
   /* End of Footer */
+}}
+/* Gift card button: tighter on tablet, full-width row in the mobile menu */
+@media screen and (max-width: 1024px) {
+  .nav-link .nav-giftcard__link { margin-right: 16px; padding: 9px 12px 5px; font-size: 13px; }
+}
+@media screen and (max-width: 768px) {
+  .nav-giftcard { width: 100%; padding: 8px 28px; margin: 0; border-left: 3px solid transparent; }
+  .nav-link .nav-giftcard__link { margin: 0; padding: 11px 18px 7px; border-left: 0; }
 }
