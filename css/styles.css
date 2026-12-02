@@ -6550,15 +6550,15 @@ body.dark-mode .design-label::before {
    where it crosses the darker rib lobes. */
 .nav-pumpkin__text {
   font-family: "Hind", sans-serif;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   /* text-transform inherits into SVG <text>, and .nav-link a sets uppercase —
      without this the badge reads "FALL". */
   text-transform: none;
-  fill: #fff;
+  fill: #1D4A68;
   paint-order: stroke;
-  stroke: rgba(124, 50, 15, 0.35);
+  stroke: rgba(255, 255, 255, 0.9);
   stroke-width: 1.4px;
   stroke-linejoin: round;
 }
@@ -6566,7 +6566,7 @@ body.dark-mode .design-label::before {
 /* Stem + tendril sway together, pivoting where the stem meets the body. */
 .nav-pumpkin__stem {
   transform-box: view-box;
-  transform-origin: 30px 15.5px;
+  transform-origin: 30px 11px;
   animation: navPumpkinStem 3.2s ease-in-out infinite;
 }
 

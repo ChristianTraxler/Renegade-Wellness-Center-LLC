@@ -22,7 +22,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 		<link href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="./css/default.css">
-		<link rel="stylesheet" href="./css/styles.css?v=20261128d">
+		<link rel="stylesheet" href="./css/styles.css?v=20261202a">
 		<link rel="stylesheet" href="./css/responsive.css?v=20261128b">
 		<link rel="shortcut icon" type="image/png" href="assets/images/RWC-logo(w:background-color).png"/>
 		<link rel="apple-touch-icon" href="assets/images/maskable_icon_x48.png" sizes="48x48">
@@ -117,55 +117,37 @@
 						<a class="nav-giftcard__link" href="https://app.squareup.com/gift/MLKF248CQ2DFZ/order" target="_blank" rel="noopener" aria-label="Buy a gift card (opens in a new tab)">Gift Cards</a>
 					</li>
 					<li class="nav-link nav-pumpkin">
-						<a class="nav-pumpkin__link" href="featured.html" aria-label="Fall — featured seasonal products">
+						<a class="nav-pumpkin__link" href="featured.html" aria-label="Winter: featured seasonal products">
 							<svg class="nav-pumpkin__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 52" width="48" height="41.6" aria-hidden="true" focusable="false">
-								<!-- Stem and tendril: drawn first so their base tucks behind the body, and animated as one piece. -->
+								<!-- Winter badge: a shaded snowman. The hat sways on hover via .nav-pumpkin__stem. -->
+								<defs>
+									<radialGradient id="navSmSnow" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#F1F6FA"/><stop offset="85%" stop-color="#CFDDE8"/><stop offset="100%" stop-color="#AFC4D5"/></radialGradient>
+									<radialGradient id="navSmShadow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7F9BB2" stop-opacity=".6"/><stop offset="100%" stop-color="#7F9BB2" stop-opacity="0"/></radialGradient>
+									<linearGradient id="navSmHat" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1B2027"/><stop offset="35%" stop-color="#46505E"/><stop offset="100%" stop-color="#12161B"/></linearGradient>
+									<linearGradient id="navSmScarf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DE4A3F"/><stop offset="100%" stop-color="#982420"/></linearGradient>
+									<linearGradient id="navSmCarrot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F7A23B"/><stop offset="100%" stop-color="#D2650F"/></linearGradient>
+								</defs>
+								<ellipse cx="31" cy="49.5" rx="24" ry="3" fill="url(#navSmShadow)"/>
+								<path d="M11 33 Q6 29 3.5 24.5 M6 28 L3 28.5 M47 32 Q53 28.5 56 23.5 M53 27.5 L56.5 28" stroke="#5B3D24" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+								<path d="M30 25.2 Q41.5 24.4 48.6 30.5 Q51.2 37.5 48 43.5 Q40.5 50 30 49.8 Q19.5 50 12.2 43.6 Q8.7 37.2 11.6 30.4 Q18.6 24.6 30 25.2 Z" fill="url(#navSmSnow)"/>
+								<ellipse cx="30" cy="47.2" rx="14" ry="2" fill="#9FB6C8" opacity=".4"/>
+								<circle cx="30" cy="17.2" r="8.6" fill="url(#navSmSnow)"/>
+								<circle cx="27.1" cy="15.6" r="1.05" fill="#1E1E1E"/><circle cx="26.8" cy="15.3" r=".3" fill="#8A8A8A"/>
+								<circle cx="32.9" cy="15.6" r="1.05" fill="#1E1E1E"/><circle cx="32.6" cy="15.3" r=".3" fill="#8A8A8A"/>
+								<circle cx="26.4" cy="20.2" r=".55" fill="#2A2A2A"/><circle cx="28.1" cy="21.1" r=".55" fill="#2A2A2A"/><circle cx="30" cy="21.4" r=".55" fill="#2A2A2A"/><circle cx="31.9" cy="21.1" r=".55" fill="#2A2A2A"/><circle cx="33.6" cy="20.2" r=".55" fill="#2A2A2A"/>
+								<path d="M30 17 Q34.5 17.6 38.5 18.6 Q34.3 19.1 30 19.2 Z" fill="url(#navSmCarrot)"/>
+								<path d="M21.6 23.6 Q30 27.2 38.4 23.6 L38.8 26.4 Q30 30.2 21.2 26.4 Z" fill="url(#navSmScarf)"/>
+								<path d="M34.6 26.6 Q36.6 29.5 36 33.2 L38.6 32.8 Q39.2 29.2 37.4 26 Z" fill="url(#navSmScarf)"/>
+								<path d="M36.2 33 L36.1 34.4 M37 32.9 L37 34.3 M37.8 32.8 L37.9 34.1" stroke="#982420" stroke-width=".5"/>
 								<g class="nav-pumpkin__stem">
-									<path d="M30 15.5C29 9.8 30.6 5.6 34.6 4.4" fill="none" stroke="#6B4A28" stroke-width="4.2" stroke-linecap="round"/>
-									<path d="M30.4 14.2C29.7 10.2 30.9 7.2 33.6 5.9" fill="none" stroke="#8A6236" stroke-width="1.5" stroke-linecap="round"/>
-									<path d="M32 8.8c3.4-1.2 6 .6 5.4 2.9-.5 1.9-3 1.9-3.4.2" fill="none" stroke="#7A9B4F" stroke-width="1.3" stroke-linecap="round"/>
+									<g transform="rotate(-8 30 9.6)">
+										<ellipse cx="30" cy="9.6" rx="9.5" ry="1.7" fill="#12161B"/>
+										<path d="M24.2 9.6 L24.7 1.6 Q30 0.8 35.3 1.6 L35.8 9.6 Q30 10.6 24.2 9.6 Z" fill="url(#navSmHat)"/>
+										<path d="M24.3 7.8 Q30 8.8 35.7 7.8 L35.6 6.2 Q30 7.1 24.4 6.2 Z" fill="#A82A22"/>
+										<path d="M25.2 1.7 Q30 0.4 34.8 1.7 Q30 2.3 25.2 1.7 Z" fill="#FFFFFF"/>
+									</g>
 								</g>
-								<!-- Six leaves behind the body, so the pumpkin sits down IN the pile.
-								     Shapes and veins are the same ones css/../tools/genpile.py draws in
-								     the featured.html leaf pile, so the two read as the same artwork. -->
-								<g transform="translate(11 37.5) rotate(265) scale(0.105) translate(-50 -50)"><path d="M50 3 C73 27 85 53 51 90 L51 99 L49 99 L49 90 C15 53 27 27 50 3 Z" fill="#8E3A20" stroke="rgba(28,14,4,.55)" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 97 L50 8 M50 26 L36 19 M50 26 L64 19 M50 44 L33 36 M50 44 L67 36 M50 62 L37 55 M50 62 L63 55 M50 78 L42 73 M50 78 L58 73" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.9" stroke-linecap="round"/></g>
-								<g transform="translate(49 37) rotate(95) scale(0.100) translate(-50 -50)"><path d="M50 5 C68 12 84 27 84 46 C84 65 69 82 52 89 L52 99 L48 99 L48 89 C31 82 16 65 16 46 C16 27 32 12 50 5 Z" fill="#A8442A" stroke="rgba(28,14,4,.55)" stroke-width="3.6" stroke-linejoin="round"/><path d="M50 96 L50 12 M50 30 L34 23 M50 30 L66 23 M50 50 L30 43 M50 50 L70 43 M50 68 L37 62 M50 68 L63 62" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="3.0" stroke-linecap="round"/></g>
-								<!-- Flank leaves: the body curves away sharply below its widest point,
-								     which left a wedge of background on each side. These sit behind it
-								     and fill that wedge without covering the pumpkin. -->
-								<g transform="translate(9.5 40.5) rotate(268) scale(0.115) translate(-50 -50)"><path d="M50 6 L55 25 L69 16 L66 36 L84 32 L73 50 L90 58 L71 64 L77 80 L59 75 L55 87 L52 79 L52 99 L48 99 L48 79 L45 87 L41 75 L23 80 L29 64 L10 58 L27 50 L16 32 L34 36 L31 16 L45 25 Z" fill="#B24A26" stroke="rgba(28,14,4,.55)" stroke-width="3.1" stroke-linejoin="round"/><path d="M50 96 L50 30 M50 44 L31 34 M50 44 L69 34 M50 58 L28 52 M50 58 L72 52 M50 72 L40 68 M50 72 L60 68" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.6" stroke-linecap="round"/></g>
-								<g transform="translate(13.2 38.2) rotate(250) scale(0.105) translate(-50 -50)"><path d="M50 5 C56 11 59 17 58 24 C65 20 73 22 75 30 C77 38 71 43 63 43 C71 47 77 53 75 61 C73 69 65 71 58 67 C59 74 55 82 52 90 L52 99 L48 99 L48 90 C45 82 41 74 42 67 C35 71 27 69 25 61 C23 53 29 47 37 43 C29 43 23 38 25 30 C27 22 35 20 42 24 C41 17 44 11 50 5 Z" fill="#9C3D22" stroke="rgba(28,14,4,.55)" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 96 L50 14 M50 32 L34 26 M50 32 L66 26 M50 52 L32 46 M50 52 L68 46 M50 70 L38 65 M50 70 L62 65" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.9" stroke-linecap="round"/></g>
-								<g transform="translate(50.5 40.3) rotate(92) scale(0.115) translate(-50 -50)"><path d="M50 6 L55 25 L69 16 L66 36 L84 32 L73 50 L90 58 L71 64 L77 80 L59 75 L55 87 L52 79 L52 99 L48 99 L48 79 L45 87 L41 75 L23 80 L29 64 L10 58 L27 50 L16 32 L34 36 L31 16 L45 25 Z" fill="#A8442A" stroke="rgba(28,14,4,.55)" stroke-width="3.1" stroke-linejoin="round"/><path d="M50 96 L50 30 M50 44 L31 34 M50 44 L69 34 M50 58 L28 52 M50 58 L72 52 M50 72 L40 68 M50 72 L60 68" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.6" stroke-linecap="round"/></g>
-								<g transform="translate(46.8 38) rotate(110) scale(0.105) translate(-50 -50)"><path d="M50 5 C56 11 59 17 58 24 C65 20 73 22 75 30 C77 38 71 43 63 43 C71 47 77 53 75 61 C73 69 65 71 58 67 C59 74 55 82 52 90 L52 99 L48 99 L48 90 C45 82 41 74 42 67 C35 71 27 69 25 61 C23 53 29 47 37 43 C29 43 23 38 25 30 C27 22 35 20 42 24 C41 17 44 11 50 5 Z" fill="#B87E2C" stroke="rgba(28,14,4,.55)" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 96 L50 14 M50 32 L34 26 M50 32 L66 26 M50 52 L32 46 M50 52 L68 46 M50 70 L38 65 M50 70 L62 65" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.9" stroke-linecap="round"/></g>
-								<!-- Body: five lobes, outer darkest, centre brightest. Every lobe is
-				     stroked, which does two jobs at once - the outer strokes form the
-				     silhouette, and where lobes overlap they read as the rib grooves.
-				     Matches the leaf-pile pumpkins on featured.html. -->
-								<ellipse cx="17.5" cy="27.5" rx="8.6" ry="12.6" fill="#C4571F" stroke="#8C3A12" stroke-width="1.2"/>
-								<ellipse cx="42.5" cy="27.5" rx="8.6" ry="12.6" fill="#C4571F" stroke="#8C3A12" stroke-width="1.2"/>
-								<ellipse cx="23" cy="27.5" rx="9.4" ry="13.8" fill="#E06A1E" stroke="#8C3A12" stroke-width="1.2"/>
-								<ellipse cx="37" cy="27.5" rx="9.4" ry="13.8" fill="#E06A1E" stroke="#8C3A12" stroke-width="1.2"/>
-								<ellipse cx="30" cy="27.5" rx="10.4" ry="14.4" fill="#F5811F" stroke="#8C3A12" stroke-width="1.2"/>
-								<text class="nav-pumpkin__text" x="30" y="32" text-anchor="middle" fill="#fff" font-family="Hind, sans-serif" font-size="12" font-weight="700" style="text-transform:none">Fall</text>
-								<!-- Leaves piled at the base. Static by design — only the stem moves.
-								     Back row smaller and more muted than the front so the pile has depth.
-								     stroke-width is divided by each leaf's scale so the outline and veins
-								     stay a constant weight no matter how big the leaf is. -->
-								<!-- Corner leaves: spread the pile out past the body on both sides.
-								     Drawn before the rest of the pile so the inner leaves layer on top. -->
-								<g transform="translate(7 44.8) rotate(288) scale(0.105) translate(-50 -50)"><path d="M50 6 L55 25 L69 16 L66 36 L84 32 L73 50 L90 58 L71 64 L77 80 L59 75 L55 87 L52 79 L52 99 L48 99 L48 79 L45 87 L41 75 L23 80 L29 64 L10 58 L27 50 L16 32 L34 36 L31 16 L45 25 Z" fill="#A8442A" stroke="rgba(28,14,4,.55)" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 96 L50 30 M50 44 L31 34 M50 44 L69 34 M50 58 L28 52 M50 58 L72 52 M50 72 L40 68 M50 72 L60 68" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.9" stroke-linecap="round"/></g>
-								<g transform="translate(11.2 47.2) rotate(255) scale(0.095) translate(-50 -50)"><path d="M50 3 C73 27 85 53 51 90 L51 99 L49 99 L49 90 C15 53 27 27 50 3 Z" fill="#C0431A" stroke="rgba(28,14,4,.55)" stroke-width="3.8" stroke-linejoin="round"/><path d="M50 97 L50 8 M50 26 L36 19 M50 26 L64 19 M50 44 L33 36 M50 44 L67 36 M50 62 L37 55 M50 62 L63 55 M50 78 L42 73 M50 78 L58 73" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="3.2" stroke-linecap="round"/></g>
-								<g transform="translate(53 44.6) rotate(72) scale(0.105) translate(-50 -50)"><path d="M50 6 L55 25 L69 16 L66 36 L84 32 L73 50 L90 58 L71 64 L77 80 L59 75 L55 87 L52 79 L52 99 L48 99 L48 79 L45 87 L41 75 L23 80 L29 64 L10 58 L27 50 L16 32 L34 36 L31 16 L45 25 Z" fill="#B24A26" stroke="rgba(28,14,4,.55)" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 96 L50 30 M50 44 L31 34 M50 44 L69 34 M50 58 L28 52 M50 58 L72 52 M50 72 L40 68 M50 72 L60 68" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.9" stroke-linecap="round"/></g>
-								<g transform="translate(48.8 47.2) rotate(105) scale(0.095) translate(-50 -50)"><path d="M50 5 C68 12 84 27 84 46 C84 65 69 82 52 89 L52 99 L48 99 L48 89 C31 82 16 65 16 46 C16 27 32 12 50 5 Z" fill="#D9752A" stroke="rgba(28,14,4,.55)" stroke-width="3.8" stroke-linejoin="round"/><path d="M50 96 L50 12 M50 30 L34 23 M50 30 L66 23 M50 50 L30 43 M50 50 L70 43 M50 68 L37 62 M50 68 L63 62" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="3.2" stroke-linecap="round"/></g>
-								<g transform="translate(13.5 42.9) rotate(285) scale(0.108) translate(-50 -50)"><path d="M50 6 L55 25 L69 16 L66 36 L84 32 L73 50 L90 58 L71 64 L77 80 L59 75 L55 87 L52 79 L52 99 L48 99 L48 79 L45 87 L41 75 L23 80 L29 64 L10 58 L27 50 L16 32 L34 36 L31 16 L45 25 Z" fill="#A8442A" stroke="rgba(28,14,4,.55)" stroke-width="3.3" stroke-linejoin="round"/><path d="M50 96 L50 30 M50 44 L31 34 M50 44 L69 34 M50 58 L28 52 M50 58 L72 52 M50 72 L40 68 M50 72 L60 68" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.8" stroke-linecap="round"/></g>
-								<g transform="translate(21.5 42.3) rotate(250) scale(0.100) translate(-50 -50)"><path d="M50 3 C73 27 85 53 51 90 L51 99 L49 99 L49 90 C15 53 27 27 50 3 Z" fill="#B87E2C" stroke="rgba(28,14,4,.55)" stroke-width="3.6" stroke-linejoin="round"/><path d="M50 97 L50 8 M50 26 L36 19 M50 26 L64 19 M50 44 L33 36 M50 44 L67 36 M50 62 L37 55 M50 62 L63 55 M50 78 L42 73 M50 78 L58 73" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="3.0" stroke-linecap="round"/></g>
-								<g transform="translate(30 42.5) rotate(20) scale(0.098) translate(-50 -50)"><path d="M50 5 C68 12 84 27 84 46 C84 65 69 82 52 89 L52 99 L48 99 L48 89 C31 82 16 65 16 46 C16 27 32 12 50 5 Z" fill="#8E3A20" stroke="rgba(28,14,4,.55)" stroke-width="3.7" stroke-linejoin="round"/><path d="M50 96 L50 12 M50 30 L34 23 M50 30 L66 23 M50 50 L30 43 M50 50 L70 43 M50 68 L37 62 M50 68 L63 62" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="3.1" stroke-linecap="round"/></g>
-								<g transform="translate(38.5 42.4) rotate(115) scale(0.105) translate(-50 -50)"><path d="M50 6 L55 25 L69 16 L66 36 L84 32 L73 50 L90 58 L71 64 L77 80 L59 75 L55 87 L52 79 L52 99 L48 99 L48 79 L45 87 L41 75 L23 80 L29 64 L10 58 L27 50 L16 32 L34 36 L31 16 L45 25 Z" fill="#B24A26" stroke="rgba(28,14,4,.55)" stroke-width="3.4" stroke-linejoin="round"/><path d="M50 96 L50 30 M50 44 L31 34 M50 44 L69 34 M50 58 L28 52 M50 58 L72 52 M50 72 L40 68 M50 72 L60 68" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.9" stroke-linecap="round"/></g>
-								<g transform="translate(46.5 43) rotate(80) scale(0.100) translate(-50 -50)"><path d="M50 3 C73 27 85 53 51 90 L51 99 L49 99 L49 90 C15 53 27 27 50 3 Z" fill="#9C3D22" stroke="rgba(28,14,4,.55)" stroke-width="3.6" stroke-linejoin="round"/><path d="M50 97 L50 8 M50 26 L36 19 M50 26 L64 19 M50 44 L33 36 M50 44 L67 36 M50 62 L37 55 M50 62 L63 55 M50 78 L42 73 M50 78 L58 73" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="3.0" stroke-linecap="round"/></g>
-								<g transform="translate(17 45.5) rotate(275) scale(0.120) translate(-50 -50)"><path d="M50 6 L55 25 L69 16 L66 36 L84 32 L73 50 L90 58 L71 64 L77 80 L59 75 L55 87 L52 79 L52 99 L48 99 L48 79 L45 87 L41 75 L23 80 L29 64 L10 58 L27 50 L16 32 L34 36 L31 16 L45 25 Z" fill="#C0431A" stroke="rgba(28,14,4,.55)" stroke-width="3.0" stroke-linejoin="round"/><path d="M50 96 L50 30 M50 44 L31 34 M50 44 L69 34 M50 58 L28 52 M50 58 L72 52 M50 72 L40 68 M50 72 L60 68" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.5" stroke-linecap="round"/></g>
-								<g transform="translate(25.5 46.2) rotate(300) scale(0.115) translate(-50 -50)"><path d="M50 5 C68 12 84 27 84 46 C84 65 69 82 52 89 L52 99 L48 99 L48 89 C31 82 16 65 16 46 C16 27 32 12 50 5 Z" fill="#E8A33D" stroke="rgba(28,14,4,.55)" stroke-width="3.1" stroke-linejoin="round"/><path d="M50 96 L50 12 M50 30 L34 23 M50 30 L66 23 M50 50 L30 43 M50 50 L70 43 M50 68 L37 62 M50 68 L63 62" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.6" stroke-linecap="round"/></g>
-								<g transform="translate(34.5 46) rotate(65) scale(0.118) translate(-50 -50)"><path d="M50 5 C56 11 59 17 58 24 C65 20 73 22 75 30 C77 38 71 43 63 43 C71 47 77 53 75 61 C73 69 65 71 58 67 C59 74 55 82 52 90 L52 99 L48 99 L48 90 C45 82 41 74 42 67 C35 71 27 69 25 61 C23 53 29 47 37 43 C29 43 23 38 25 30 C27 22 35 20 42 24 C41 17 44 11 50 5 Z" fill="#9C5A21" stroke="rgba(28,14,4,.55)" stroke-width="3.1" stroke-linejoin="round"/><path d="M50 96 L50 14 M50 32 L34 26 M50 32 L66 26 M50 52 L32 46 M50 52 L68 46 M50 70 L38 65 M50 70 L62 65" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.5" stroke-linecap="round"/></g>
-								<g transform="translate(43 45.3) rotate(100) scale(0.110) translate(-50 -50)"><path d="M50 6 L55 25 L69 16 L66 36 L84 32 L73 50 L90 58 L71 64 L77 80 L59 75 L55 87 L52 79 L52 99 L48 99 L48 79 L45 87 L41 75 L23 80 L29 64 L10 58 L27 50 L16 32 L34 36 L31 16 L45 25 Z" fill="#D9752A" stroke="rgba(28,14,4,.55)" stroke-width="3.3" stroke-linejoin="round"/><path d="M50 96 L50 30 M50 44 L31 34 M50 44 L69 34 M50 58 L28 52 M50 58 L72 52 M50 72 L40 68 M50 72 L60 68" fill="none" stroke="rgba(28,14,4,.32)" stroke-width="2.7" stroke-linecap="round"/></g>
+								<text class="nav-pumpkin__text" x="30" y="41" text-anchor="middle" fill="#1D4A68" font-family="Hind, sans-serif" font-size="10" font-weight="700" style="text-transform:none">Winter</text>
 							</svg>
 						</a>
 					</li>

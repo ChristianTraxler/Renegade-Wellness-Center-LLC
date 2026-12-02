@@ -58,6 +58,38 @@
 	};
 
 	var SEASONS = {
+		winter: {
+			/* Soft round flakes drawn in CSS (.sl-flake), not SVG artwork */
+			shapes: ['soft'],
+			colors: ['#FFFFFF'],
+			/* One random depth per flake drives its size, speed, drift and
+			   opacity together (see buildLeaf), so near flakes are big, quick and
+			   bright and far ones small, slow and faint. */
+			depth: true,
+			poolSize: 50,
+			poolSizeSmall: 26,
+			size: [3, 12],
+			sizeSmall: [2.5, 9],
+			speed: [24, 68],
+			sway: [6, 34],
+			swayDur: [3, 7],
+			spinDur: [8, 18],
+			opacity: [0.5, 0.98],
+			/* Where the scroll sweep restarts a flake: from 0.45 of a run down
+			   inside the viewport to 0.12 above it. The top end must stay under
+			   the sweep's 0.35-screen "well above" test (0.12 x 1.7 = 0.2). */
+			sweepBand: [-0.45, 0.12],
+			/* The painted scene that replaces the pile in winter
+			   (assets/images/seasonal/winter-scene-*.webp, 2160x320, drawn
+			   bottom-anchored with object-fit: cover). Flakes dissolve by
+			   crestY, the top of the front snowfield. */
+			pile: { w: 2160, h: 320, crestY: 250 },
+			/* No settled pieces: the painted snowfield is the drift */
+			settleColors: ['#FFFFFF'],
+			settleScale: [0.4, 0.6],
+			settleMax: 0,
+			settleEveryMs: 1100
+		},
 		fall: {
 			shapes: ['maple', 'oak', 'ovate', 'aspen', 'birch', 'willow'],
 			/* Airborne leaves run lighter and warmer than the pile: they are lit
@@ -119,6 +151,7 @@
 		var svg = document.createElementNS(SVG_NS, 'svg');
 		svg.setAttribute('viewBox', '0 0 100 100');
 		svg.setAttribute('fill', fill);
+		svg.setAttribute('color', fill);
 		svg.setAttribute('focusable', 'false');
 		/* SHAPES holds hard-coded artwork constants defined at the top of this
 		   file — no user, URL or network input ever reaches here. */
@@ -126,14 +159,29 @@
 		return svg;
 	}
 
+	/* A snowflake: a soft round disc painted by .sl-flake in
+	   css/seasonal.css (radial gradient, white core, faint cool rim so it
+	   still reads against the pale winter page). */
+	function makeSoftFlake() {
+		var el = document.createElement('span');
+		el.setAttribute('aria-hidden', 'true');
+		return el;
+	}
+
+	function lerp(range, t) { return range[0] + (range[1] - range[0]) * t; }
+
 	function buildLeaf(cfg, small, run, index, total) {
 		var sizeRange = small ? cfg.sizeSmall : cfg.size;
-		var size = rand(sizeRange[0], sizeRange[1]);
+		/* depth 0 = far, 1 = near. Skewed toward far: most flakes in a real
+		   snowfall are distant specks, only a few drift close to the eye. */
+		var depth = cfg.depth ? Math.pow(Math.random(), 1.6) : -1;
+		var size = depth < 0 ? rand(sizeRange[0], sizeRange[1]) : lerp(sizeRange, depth);
 		/* Each leaf's run is a bit longer than the window, so it always has room
 		   to enter, cross and leave. Duration comes from a target speed rather
 		   than being fixed, so leaves drift at the same rate on any screen. */
 		var dist = run + size;
-		var dur = dist / rand(cfg.speed[0], cfg.speed[1]);
+		var speed = depth < 0 ? rand(cfg.speed[0], cfg.speed[1]) : lerp(cfg.speed, depth) * rand(0.88, 1.12);
+		var dur = dist / speed;
 
 		var leaf = document.createElement('div');
 		leaf.className = 'sl-leaf';
@@ -155,12 +203,17 @@
 
 		var sway = document.createElement('div');
 		sway.className = 'sl-leaf__sway';
-		sway.style.setProperty('--sl-sway', rand(cfg.sway[0], cfg.sway[1]).toFixed(1) + 'px');
+		var swayPx = depth < 0 ? rand(cfg.sway[0], cfg.sway[1]) : lerp(cfg.sway, depth) * rand(0.7, 1.2);
+		sway.style.setProperty('--sl-sway', swayPx.toFixed(1) + 'px');
 		sway.style.setProperty('--sl-sway-dur', rand(cfg.swayDur[0], cfg.swayDur[1]).toFixed(2) + 's');
 
-		var svg = makeLeafSvg(cfg, pick(cfg.shapes), pick(cfg.colors));
-		svg.setAttribute('class', 'sl-leaf__spin');
-		svg.style.setProperty('--sl-opacity', rand(0.62, 0.95).toFixed(2));
+		var shape = pick(cfg.shapes);
+		var svg = shape === 'soft' ? makeSoftFlake() : makeLeafSvg(cfg, shape, pick(cfg.colors));
+		svg.setAttribute('class', shape === 'soft' ? 'sl-leaf__spin sl-flake' : 'sl-leaf__spin');
+		var op = cfg.opacity || [0.62, 0.95];
+		svg.style.setProperty('--sl-opacity', (depth < 0 ? rand(op[0], op[1]) : lerp(op, depth)).toFixed(2));
+		/* The nearest flakes are out of focus, like snow close to a lens */
+		if (depth > 0.78) svg.style.filter = 'blur(' + (0.4 + (depth - 0.78) * 2.5).toFixed(2) + 'px)';
 		svg.style.setProperty('--sl-spin-dur', rand(cfg.spinDur[0], cfg.spinDur[1]).toFixed(2) + 's');
 		/* Randomising the rotation axis makes each leaf tumble on its own plane
 		   rather than every leaf spinning flat the same way. */
@@ -176,13 +229,18 @@
 	/* Distance from the top of the DOCUMENT down to the pile's crest. This is
 	   how tall the falling-leaf overlay needs to be: leaves drift the length of
 	   the page and dissolve into the pile at the end of it. */
-	function crestDocY(pile) {
+	function crestDocY(pile, geom) {
 		var r = pile.getBoundingClientRect();
-		/* The pile SVG uses preserveAspectRatio="xMidYMax slice", so it is
-		   scaled to cover and anchored to its bottom edge. Undo exactly that to
-		   find where CREST_Y sits. */
-		var scale = Math.max(r.width / PILE_VB_W, r.height / PILE_VB_H);
-		return r.bottom + window.scrollY - (PILE_VB_H - CREST_Y) * scale;
+		/* The pile SVG uses preserveAspectRatio="xMidYMax slice" (and the
+		   winter scene image object-fit: cover, bottom-anchored), so it is
+		   scaled to cover and anchored to its bottom edge. Undo exactly that
+		   to find where the crest sits. geom overrides the leaf pile's
+		   numbers for a season that draws its own artwork. */
+		var w = geom ? geom.w : PILE_VB_W;
+		var h = geom ? geom.h : PILE_VB_H;
+		var crest = geom ? geom.crestY : CREST_Y;
+		var scale = Math.max(r.width / w, r.height / h);
+		return r.bottom + window.scrollY - (h - crest) * scale;
 	}
 
 	/* ------------------------------------------------------------------------
@@ -204,17 +262,20 @@
 	   So a leaf you can actually see never moves relative to the page — you
 	   scroll past it — while off-screen leaves quietly return to the top.
 	   ------------------------------------------------------------------------ */
-	function placeLeaf(leaf, run) {
+	function placeLeaf(leaf, run, band) {
 		/* Start somewhere in the band just above the viewport, so leaves enter
-		   from off-screen at staggered moments rather than all at once. */
-		var top = window.scrollY - rand(0.06, 0.42) * run;
+		   from off-screen at staggered moments rather than all at once. band is
+		   [min, max] as fractions of the run above the viewport top; negative
+		   values reach down into the viewport (see sweepBand). */
+		band = band || [0.06, 0.42];
+		var top = window.scrollY - rand(band[0], band[1]) * run;
 		leaf.style.top = Math.round(top) + 'px';
 		leaf.style.setProperty('--sl-x', rand(-2, 98).toFixed(2) + '%');
 	}
 
 	/* getRun is a function, not a number: the run length changes when the window
 	   is resized and the pool is rebuilt, and a captured value would go stale. */
-	function bindRecycling(container, getRun) {
+	function bindRecycling(container, getRun, cfg) {
 		/* One delegated listener rather than one per leaf. Only the fall
 		   animation counts — slLeafFade fires its own iteration event too. */
 		container.addEventListener('animationiteration', function (e) {
@@ -236,11 +297,26 @@
 			var top = window.scrollY;
 			var bottom = top + window.innerHeight;
 			var leaves = container.children;
+			var vh = window.innerHeight;
 			for (var i = 0; i < leaves.length; i++) {
 				var l = leaves[i];
-				var y = l.offsetTop;
-				if (y > bottom + run || y < top - 2 * run) {
-					placeLeaf(l, run);
+				var stale;
+				if (cfg.sweepBand) {
+					/* Snow falls slowly, so a flake left behind by a scroll
+					   would take ages to drift back into view and the screen
+					   would sit empty. Judge each flake by where it is NOW (its
+					   rect includes the fall transform): one well above the
+					   viewport or anywhere below it is off-screen and will not
+					   drift in soon, so it is restarted inside the viewport,
+					   where it fades in from opacity 0. */
+					var r = l.getBoundingClientRect();
+					stale = r.top > vh + 40 || r.bottom < -0.35 * vh;
+				} else {
+					var y = l.offsetTop;
+					stale = y > bottom + run || y < top - 2 * run;
+				}
+				if (stale) {
+					placeLeaf(l, run, cfg.sweepBand);
 					/* Clear the negative start delay before restarting. That delay
 					   exists to stagger the pool on first build; if it survived a
 					   restart the leaf would resume partway down its run at full
@@ -359,7 +435,7 @@
 		   therefore cheap to update, while rebuilding the pool is not, so the
 		   two are kept separate. */
 		function syncHeight() {
-			var height = pile ? crestDocY(pile) : document.documentElement.scrollHeight;
+			var height = pile ? crestDocY(pile, cfg.pile) : document.documentElement.scrollHeight;
 			container.style.height = Math.round(height) + 'px';
 		}
 
@@ -386,10 +462,21 @@
 
 		syncHeight();
 		buildPool();
-		bindRecycling(container, function () { return builtRun; });
+		bindRecycling(container, function () { return builtRun; }, cfg);
 
-		/* Late-loading images change the page height under us */
+		/* Late-loading images change the page height under us. The observer
+		   also catches lazy images that load after 'load', as you scroll. The
+		   overlay is absolutely positioned, so resizing it never resizes body
+		   and cannot feed back into this. */
 		window.addEventListener('load', syncHeight);
+		if (window.ResizeObserver) {
+			var heightQueued = false;
+			new ResizeObserver(function () {
+				if (heightQueued) return;
+				heightQueued = true;
+				window.requestAnimationFrame(function () { heightQueued = false; syncHeight(); });
+			}).observe(document.body);
+		}
 
 		var resizeTimer = null;
 		window.addEventListener('resize', function () {
