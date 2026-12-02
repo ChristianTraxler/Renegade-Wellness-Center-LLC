@@ -6656,3 +6656,13 @@ body.dark-mode .nav-pumpkin__svg {
 /* With the gift card button in the nav, the row gets tight on tablets and the
    pumpkin SVG was shrinking to 0px. Never let either badge shrink. */
 .nav-giftcard, .nav-pumpkin, .nav-pumpkin__link, .nav-pumpkin__svg { flex-shrink: 0; }
+
+/* ESW Beauty holiday sheet masks */
+.cozy-cocoa { color: #6E3B1F; }
+.cozy-cocoa-back .card-back-header { background: #6E3B1F; }
+.evergreen-reset { color: #1F5E45; }
+.evergreen-reset-back .card-back-header { background: #1F5E45; }
+.frozen-coconut { color: #3BA9D6; }
+.frozen-coconut-back .card-back-header { background: #3BA9D6; }
+.passport-juicy { color: #E4417A; }
+.passport-juicy-back .card-back-header { background: #E4417A; }
