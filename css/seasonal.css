@@ -60,36 +60,6 @@ body.dark-mode.season-fall {
 }
 
 
-/* ------------------------------------------------------------
-   WINTER - light and dark
-   Icy blues on a frosty white. Same tokens as fall.
-   ------------------------------------------------------------ */
-.season-winter {
-	--sl-bg:            #F3F7FA;
-	--sl-bg-deep:       #E3ECF3;
-	--sl-accent:        #2F6E95;
-	--sl-accent-soft:   #5C93B8;
-	--sl-accent-deep:   #1D4A68;
-	--sl-heading:       #1F3445;
-	--sl-text:          #3F5566;
-	--sl-rule:          #2F6E95;
-	--sl-pile-mass-top:    #FFFFFF;
-	--sl-pile-mass-bottom: #AFC6D8;
-	--sl-pile-leaf-filter: none;
-}
-body.dark-mode.season-winter {
-	--sl-bg:            #121A22;
-	--sl-bg-deep:       #0D141B;
-	--sl-accent:        #7FB6DA;
-	--sl-accent-soft:   #A3CCE6;
-	--sl-accent-deep:   #4F8DB5;
-	--sl-heading:       #E4EEF5;
-	--sl-text:          #A9BCCB;
-	--sl-rule:          #7FB6DA;
-	--sl-pile-mass-top:    #C9D8E3;
-	--sl-pile-mass-bottom: #8EA5B6;
-	--sl-pile-leaf-filter: none;
-}
 /* ============================================================
    SHARED SEASONAL LAYOUT — reads tokens only
    ============================================================ */
@@ -100,13 +70,13 @@ body.dark-mode.season-winter {
    visible on iOS. Repaint it to the footer colour so the bottom overscroll,
    where it shows most, is seamless. Scoped to the season class, so no other
    page is affected. */
-:is(.season-fall, .season-winter) {
+.season-fall {
 	background-color: var(--footer, #34314B);
 }
 
 /* ---------- HERO ---------- */
 /* Warm the hero overlay so the (unchanged) hero photo reads autumnal */
-:is(.season-fall, .season-winter) .hv2-hero__overlay {
+.season-fall .hv2-hero__overlay {
 	background: linear-gradient(
 		160deg,
 		rgba(26, 13, 5, 0.84) 0%,
@@ -117,7 +87,7 @@ body.dark-mode.season-winter {
 
 /* Dark hero overlay rides on ::after with an opacity transition,
    matching how the rest of the site handles it. */
-:is(.season-fall, .season-winter) .hv2-hero__overlay::after {
+.season-fall .hv2-hero__overlay::after {
 	background: linear-gradient(
 		160deg,
 		rgba(14, 9, 5, 0.88) 0%,
@@ -128,21 +98,21 @@ body.dark-mode.season-winter {
 
 /* ---------- WAVE ---------- */
 /* The wave must match whatever sits directly beneath it */
-:is(.season-fall, .season-winter) .hv2-wave svg path,
-body.dark-mode:is(.season-fall, .season-winter) .hv2-wave svg path {
+.season-fall .hv2-wave svg path,
+body.dark-mode.season-fall .hv2-wave svg path {
 	fill: var(--sl-bg);
 }
 
 /* ---------- SECTION BACKGROUNDS ---------- */
-:is(.season-fall, .season-winter) .hv2-intro,
-:is(.season-fall, .season-winter) .v2-content,
-body.dark-mode:is(.season-fall, .season-winter) .hv2-intro,
-body.dark-mode:is(.season-fall, .season-winter) .v2-content {
+.season-fall .hv2-intro,
+.season-fall .v2-content,
+body.dark-mode.season-fall .hv2-intro,
+body.dark-mode.season-fall .v2-content {
 	background: var(--sl-bg);
 }
 
 /* Subtle warmth behind the intro so it isn't a flat wash */
-:is(.season-fall, .season-winter) .hv2-intro {
+.season-fall .hv2-intro {
 	background-image: radial-gradient(
 		ellipse 70% 100% at 50% 0%,
 		var(--sl-bg-deep) 0%,
@@ -151,27 +121,27 @@ body.dark-mode:is(.season-fall, .season-winter) .v2-content {
 }
 
 /* ---------- TYPE ---------- */
-:is(.season-fall, .season-winter) .hv2-intro__label,
-body.dark-mode:is(.season-fall, .season-winter) .hv2-intro__label {
+.season-fall .hv2-intro__label,
+body.dark-mode.season-fall .hv2-intro__label {
 	color: var(--sl-accent);
 }
 
-:is(.season-fall, .season-winter) .hv2-intro__label::before,
-:is(.season-fall, .season-winter) .hv2-intro__label::after,
-body.dark-mode:is(.season-fall, .season-winter) .hv2-intro__label::before,
-body.dark-mode:is(.season-fall, .season-winter) .hv2-intro__label::after {
+.season-fall .hv2-intro__label::before,
+.season-fall .hv2-intro__label::after,
+body.dark-mode.season-fall .hv2-intro__label::before,
+body.dark-mode.season-fall .hv2-intro__label::after {
 	background: var(--sl-rule);
 }
 
-:is(.season-fall, .season-winter) .hv2-intro__text,
-body.dark-mode:is(.season-fall, .season-winter) .hv2-intro__text {
+.season-fall .hv2-intro__text,
+body.dark-mode.season-fall .hv2-intro__text {
 	color: var(--sl-text);
 }
 
-:is(.season-fall, .season-winter) .section-header h1,
-:is(.season-fall, .season-winter) .section-header h2,
-body.dark-mode:is(.season-fall, .season-winter) .section-header h1,
-body.dark-mode:is(.season-fall, .season-winter) .section-header h2 {
+.season-fall .section-header h1,
+.season-fall .section-header h2,
+body.dark-mode.season-fall .section-header h1,
+body.dark-mode.season-fall .section-header h2 {
 	color: var(--sl-heading);
 }
 
@@ -254,8 +224,8 @@ body.dark-mode:is(.season-fall, .season-winter) .section-header h2 {
 
 /* Scroll-top button picks up the season instead of the site teal.
    #scrollUp is an ID, so the season class has to ride alongside it. */
-:is(.season-fall, .season-winter) #scrollUp,
-body.dark-mode:is(.season-fall, .season-winter) #scrollUp {
+.season-fall #scrollUp,
+body.dark-mode.season-fall #scrollUp {
 	background: var(--sl-accent);
 }
 
@@ -488,71 +458,4 @@ body.dark-mode:is(.season-fall, .season-winter) #scrollUp {
 
 @media screen and (max-width: 400px) {
 	.sl-pile__svg { height: 88px; }
-}
-
-/* Winter hero: cool night-blue overlay */
-.season-winter .hv2-hero__overlay {
-	background: linear-gradient(160deg, rgba(8, 16, 28, 0.84) 0%, rgba(16, 36, 58, 0.72) 48%, rgba(40, 84, 120, 0.56) 100%);
-}
-.season-winter .hv2-hero__overlay::after {
-	background: linear-gradient(160deg, rgba(5, 9, 14, 0.88) 0%, rgba(12, 26, 42, 0.74) 50%, rgba(30, 64, 94, 0.42) 100%);
-}
-/* ============================================================
-   WINTER SCENE (featured.html)
-   ============================================================
-   In winter the leaf pile is replaced by a painted snow landscape:
-   two lazy-loaded <img>s inside #slPile, day and night, generated by
-   tools/winter-scene/render.py. The sky is transparent, so the page
-   background shows through above the far tree line.
-
-   The image is 2160x320. object-fit: cover anchored to the bottom keeps
-   the snowfield and the snowman in frame: wide screens lose a little sky
-   off the top, narrow screens lose scenery off the sides. js/seasonal-leaves.js
-   uses the same 2160x320 numbers (SEASONS.winter.pile) to end the falling
-   snow at the snow line, so change both together. */
-.sl-winter-scene {
-	display: none;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 2160 / 320;
-	max-height: 300px;
-	object-fit: cover;
-	object-position: 50% 100%;
-}
-.season-winter .sl-pile__svg { display: none; }
-.season-winter .sl-winter-scene--day { display: block; }
-body.dark-mode.season-winter .sl-winter-scene--day { display: none; }
-body.dark-mode.season-winter .sl-winter-scene--night { display: block; }
-
-/* Below 1220px the natural height would shrink the snowman to a speck, so
-   the height is pinned and the sides crop instead (180px is where the two
-   meet at 1220px). */
-@media screen and (max-width: 1220px) {
-	.sl-winter-scene { height: 180px; aspect-ratio: auto; }
-}
-@media screen and (max-width: 640px) {
-	.sl-winter-scene { height: 150px; }
-}
-@media screen and (max-width: 400px) {
-	.sl-winter-scene { height: 140px; }
-}
-
-/* Snowflakes are soft round discs: no tumble, no leaf shadow */
-.season-winter .sl-leaf__spin {
-	animation: none;
-	filter: none;
-}
-
-/* A falling snowflake (js/seasonal-leaves.js, shape 'soft'): a soft round
-   disc, no outline. By day a pure white flake vanishes against the pale page,
-   the same way real snow looks grey against a bright overcast sky, so the day
-   flake is a soft cool grey-blue dot. It must not have a lighter centre, or it
-   reads as a ring. At night it is plain white fading out softly; a grey rim
-   there would ring it wherever it crosses the white product cards. */
-.sl-flake {
-	border-radius: 50%;
-	background: radial-gradient(closest-side, rgba(190, 206, 223, .96) 0%, rgba(190, 206, 223, .9) 42%, rgba(182, 199, 218, .5) 70%, rgba(182, 199, 218, 0) 100%);
-}
-body.dark-mode .sl-flake {
-	background: radial-gradient(closest-side, #FFFFFF 0%, #FFFFFF 34%, rgba(255, 255, 255, .62) 62%, rgba(255, 255, 255, 0) 100%);
 }
