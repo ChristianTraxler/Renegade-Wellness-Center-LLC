@@ -643,7 +643,6 @@ ul.breadcrumb > .not-active > a { color: gray; }
 }
 
 
-#softgels .pets-grid,
 #tincture .pets-grid {
   grid-template-columns: repeat(2, minmax(300px, 360px));
 }
